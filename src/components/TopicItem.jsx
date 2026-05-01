@@ -11,14 +11,14 @@ import {
   Target,
 } from 'lucide-react'
 import { useLang } from '../contexts/LanguageContext.jsx'
-import { kn } from '../data/translations_kn.js'
+import { kn, localizeTopicLesson } from '../data/translations_kn.js'
 
 function useTopicContent(topic) {
   const { lang } = useLang()
   if (lang === 'en') return { content: topic, labels: null }
 
   const t = kn.topics[topic.id]
-  const merged = t ? { ...topic, ...t } : topic
+  const merged = localizeTopicLesson(topic, t)
   return { content: merged, labels: kn.ui }
 }
 
